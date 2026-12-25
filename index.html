@@ -1,57 +1,124 @@
 <!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kiriman Natal YDB</title>
-<meta name="claude:search" content="Ucapan Natal interaktif untuk geng Young Dumb & Broke. Amplop diambil dari kotak surat, segel dibuka, surat keluar dengan efek ketik, lalu piringan hitam, foto kenangan, dan pohon Natal. Latar kain merah marun.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<main>
-<section id="open">
-  <img class="" id="box" data-aset="kotak-surat" alt="Kotak surat">
-  <div class="layer" id="title1"><p data-s="0" class="a tulisan judul">you got a mail!<small>tap the envelope</small></p></div>
-  <div class="layer off" id="title2"><p data-s="0" class="a tulisan judul">you got a mail!</p></div>
-  <div data-gambar="eback"></div>
-  <div data-gambar="eflap"></div>
-  <div class="layer" id="paperbox"><img class="" data-aset="kertas-surat" alt="">
-      <div class="surat">
-      <!-- isi surat: satu <p> = satu baris -->
-      <p class="salam">YDB,</p>
-      <p class="besar b1">Merry</p>
-      <p class="besar b2">Christmas!</p>
-      <p class="isi i1">may you guys have a</p>
-      <p class="isi i2">sweet and warm</p>
-      <p class="isi i3">christmas.</p>
-    </div></div>
-  <div data-gambar="efront"></div>
-    <img id="seal" data-aset="segel" alt="">
-  <div id="el-3" class="layer"><img id="bow" class="a " data-s="0" data-aset="pita-surat" alt=""></div>
-  <p class="ui off" id="sealhint">tap the seal</p>
-  <button type="button" class="hit" id="take" aria-label="Ambil amplop dari kotak surat"></button>
-  <button type="button" class="hit" id="breakseal" aria-label="Buka segel" hidden></button>
-  <button type="button" class="down" id="next" data-to="vinyl" hidden aria-label="Lanjut"><img data-aset="panah" alt=""></button>
-</section>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>YDB Jolly Christmas</title>
+    <meta name="YDB" content="Young Dumb and Broke.">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <main>
+      <section id="open">
+        <img id="box" data-aset="kotak-surat" alt="Kotak surat">
+        <div class="layer" id="title1">
+          <p data-s="0" class="a tulisan judul">you got a mail!<small>tap the envelope</small></p>
+        </div>
+        <div class="layer off" id="title2">
+          <p data-s="0" class="a tulisan judul">you got a mail!</p>
+        </div>
+        <div data-gambar="eback"></div>
+        <div data-gambar="eflap"></div>
+        <div class="layer" id="paperbox">
+          <img data-aset="kertas-surat" alt="">
+          <div class="surat">
+            <p class="salam">YDB,</p>
+            <p class="besar b1">Merry</p>
+            <p class="besar b2">Christmas!</p>
+            <p class="isi i1">may you guys have a</p>
+            <p class="isi i2">sweet and warm</p>
+            <p class="isi i3">christmas.</p>
+          </div>
+        </div>
+        <div data-gambar="efront"></div>
+        <img id="seal" data-aset="segel" alt="">
+        <div id="el-3" class="layer">
+          <img id="bow" class="a" data-s="0" data-aset="pita-surat" alt="">
+        </div>
+        <p class="ui off" id="sealhint">tap the seal</p>
+        <button type="button" class="hit" id="take" aria-label="Ambil amplop dari kotak surat"></button>
+        <button type="button" class="hit" id="breakseal" aria-label="Buka segel" hidden></button>
+        <button type="button" class="down" id="next" data-to="vinyl" hidden aria-label="Lanjut">
+          <img data-aset="panah" alt="">
+        </button>
+      </section>
 
-<div id="rest" hidden>
-<section id="vinyl">
-  <p class="ui" id="taphint">tap the record player</p>
-  <div data-gambar="deck"></div>
-  <div class="layer off" id="song" ><p data-s="0" class="a tulisan nama-lagu">Justin Bieber - mistletoe</p></div>
-  <div class="time off" id="time"><span id="now">00:00</span><span id="total">00:08</span></div>
-  <button type="button" class="hit" id="disc" aria-label="Putar atau jeda lagu"></button>
-  <button type="button" class="down" data-to="memori" aria-label="Lanjut"><img data-aset="panah" alt=""></button>
-</section>
-<section id="memori"><img id="el-ornamen-atas" class="a rv" data-s="0" data-aset="ornamen-atas" alt=""><img id="el-foto-1" class="a rv" data-s="0.04" data-aset="foto-1" alt=""><img id="el-pita-foto" class="a rv sway" data-s="-0.06" data-aset="pita-foto" alt=""><img id="el-foto-2" class="a rv" data-s="-0.04" data-aset="foto-2" alt=""><img id="el-foto-3" class="a rv" data-s="0.04" data-aset="foto-3" alt=""><img id="el-jingle-bell" class="a rv sway" data-s="-0.06" data-aset="jingle-bell" alt=""><button type="button" class="down" data-to="pohon" aria-label="Lanjut"><img data-aset="panah" alt=""></button></section>
-<section id="pohon"><h1 class="a rv merry" data-s="0">Merry<br>Christmas!</h1><img id="el-pohon" class="a rv" data-s="0" data-aset="pohon" alt="Pohon Natal"><button id="el-13" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-shane" alt=""><span class="nama" id="n-kepala-shane">Shane</span></button><button id="el-14" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-jeremy-1" alt=""><span class="nama" id="n-kepala-jeremy-1">Jeremy</span></button><button id="el-15" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-juwi" alt=""><span class="nama" id="n-kepala-juwi">Juwi</span></button><button id="el-16" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-abeyie" alt=""><span class="nama" id="n-kepala-abeyie">Abeyie</span></button><button id="el-17" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-garren" alt=""><span class="nama" id="n-kepala-garren">Garren</span></button><button id="el-18" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-jeremiah" alt=""><span class="nama" id="n-kepala-jeremiah">Jeremiah</span></button><button id="el-19" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-jeremy-2" alt=""><span class="nama" id="n-kepala-jeremy-2">Savia</span></button><button id="el-20" type="button" class="face rv" aria-label="Sapa teman"><img data-aset="kepala-mori" alt=""><span class="nama" id="n-kepala-mori">Mori</span></button><img id="el-ornamen-bawah" class="a rv" data-s="0" data-aset="ornamen-bawah" alt=""><p class="a rv tulisan ydb" data-s="0">Young Dumb & Broke<small>made with love, by jeremiah</small></p></section>
-</div>
-</main>
-<audio id="musik" data-aset="musik" loop preload="auto"></audio>
-<script src="gambar.js"></script>
-<script src="aset.js"></script>
-<script src="script.js"></script>
-</body>
+      <div id="rest" hidden>
+        <section id="vinyl">
+          <p class="ui" id="taphint">tap the record player</p>
+          <div data-gambar="deck"></div>
+          <div class="layer off" id="song">
+            <p data-s="0" class="a tulisan nama-lagu">Justin Bieber - mistletoe</p>
+          </div>
+          <div class="time off" id="time">
+            <span id="now">00:00</span>
+            <span id="total">00:08</span>
+          </div>
+          <button type="button" class="hit" id="disc" aria-label="Putar atau jeda lagu"></button>
+          <button type="button" class="down" data-to="memori" aria-label="Lanjut">
+            <img data-aset="panah" alt="">
+          </button>
+        </section>
+
+        <section id="memori">
+          <img id="el-ornamen-atas" class="a rv" data-s="0" data-aset="ornamen-atas" alt="">
+          <img id="el-foto-1" class="a rv" data-s="0.04" data-aset="foto-1" alt="">
+          <img id="el-pita-foto" class="a rv sway" data-s="-0.06" data-aset="pita-foto" alt="">
+          <img id="el-foto-2" class="a rv" data-s="-0.04" data-aset="foto-2" alt="">
+          <img id="el-foto-3" class="a rv" data-s="0.04" data-aset="foto-3" alt="">
+          <img id="el-jingle-bell" class="a rv sway" data-s="-0.06" data-aset="jingle-bell" alt="">
+          <button type="button" class="down" data-to="pohon" aria-label="Lanjut">
+            <img data-aset="panah" alt="">
+          </button>
+        </section>
+
+        <section id="pohon">
+          <h1 class="a rv merry" data-s="0">Merry<br>Christmas!</h1>
+          <img id="el-pohon" class="a rv" data-s="0" data-aset="pohon" alt="Pohon Natal">
+          <button id="el-13" type="button" class="face rv" aria-label="Shane">
+            <img data-aset="kepala-shane" alt="">
+            <span class="nama" id="n-kepala-shane">Shane</span>
+          </button>
+          <button id="el-14" type="button" class="face rv" aria-label="Jeremy">
+            <img data-aset="kepala-jeremy-1" alt="">
+            <span class="nama" id="n-kepala-jeremy-1">Jeremy</span>
+          </button>
+          <button id="el-15" type="button" class="face rv" aria-label="Juwi">
+            <img data-aset="kepala-juwi" alt="">
+            <span class="nama" id="n-kepala-juwi">Juwi</span>
+          </button>
+          <button id="el-16" type="button" class="face rv" aria-label="Abeyie">
+            <img data-aset="kepala-abeyie" alt="">
+            <span class="nama" id="n-kepala-abeyie">Abeyie</span>
+          </button>
+          <button id="el-17" type="button" class="face rv" aria-label="Garren">
+            <img data-aset="kepala-garren" alt="">
+            <span class="nama" id="n-kepala-garren">Garren</span>
+          </button>
+          <button id="el-18" type="button" class="face rv" aria-label="Jeremiah">
+            <img data-aset="kepala-jeremiah" alt="">
+            <span class="nama" id="n-kepala-jeremiah">Jeremiah</span>
+          </button>
+          <button id="el-19" type="button" class="face rv" aria-label="Savia">
+            <img data-aset="kepala-jeremy-2" alt="">
+            <span class="nama" id="n-kepala-jeremy-2">Savia</span>
+          </button>
+          <button id="el-20" type="button" class="face rv" aria-label="Mori">
+            <img data-aset="kepala-mori" alt="">
+            <span class="nama" id="n-kepala-mori">Mori</span>
+          </button>
+          <img id="el-ornamen-bawah" class="a rv" data-s="0" data-aset="ornamen-bawah" alt="">
+          <p class="a rv tulisan ydb" data-s="0">
+            Young Dumb &amp; Broke
+            <small>made with love, by jeremiah</small>
+          </p>
+        </section>
+      </div>
+    </main>
+    <audio id="musik" data-aset="musik" loop preload="auto"></audio>
+    <script src="gambar.js"></script>
+    <script src="aset.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>

@@ -15,6 +15,7 @@ body {
   display: none !important;
 }
 :root {
+  color-scheme: dark;
   --wine: #500605;
   --paper: #f5f3dc;
   --hand: "Chalk", cursive;
@@ -170,7 +171,8 @@ button:focus-visible {
   left: 42%;
   top: 92%;
   width: 16%;
-  height: 5%;
+  height: auto;
+  aspect-ratio: 39 / 19;
   animation: bob 1.5s ease-in-out infinite;
 }
 .down.show {
@@ -326,6 +328,7 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
 }
 #title2 {
   transition: opacity 0.7s;
