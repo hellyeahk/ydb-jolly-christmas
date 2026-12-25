@@ -7,7 +7,7 @@ const ASET = {
   'kertas-surat': 'assets/kertas-surat.png',
   'segel': 'assets/segel.svg',
   'pita-surat': 'assets/pita-surat.png',
-  'panah': 'assets/panah.svg',
+  'panah': 'assets/panah.png',
   'ornamen-atas': 'assets/ornamen-atas.png',
   'foto-1': 'assets/foto-1.png',
   'pita-foto': 'assets/pita-foto.png',
