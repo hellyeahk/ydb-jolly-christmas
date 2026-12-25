@@ -1,0 +1,670 @@
+@font-face {
+  font-family: "Chalk";
+  src: url("fonts/Chalk.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "East Sea Dokdo";
+  src: url("fonts/EastSeaDokdo-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+body {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --wine: #500605;
+  --paper: #f5f3dc;
+  --hand: "Chalk", cursive;
+  --judul: "East Sea Dokdo", var(--hand);
+}
+body {
+  background: var(--wine) var(--latar) top center/min(100%, 480px) repeat;
+  color: var(--paper);
+  font: 18px/1.4 var(--hand);
+  overflow-x: hidden;
+}
+main {
+  max-width: 430px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section {
+  position: relative;
+  aspect-ratio: 393/852;
+  width: calc(100% + 32px);
+  margin-left: -16px;
+  container-type: inline-size;
+  overflow: hidden;
+}
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9;
+}
+.a,
+.face,
+.full,
+.ui,
+.hit,
+.layer {
+  position: absolute;
+}
+.full,
+.layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.a {
+  translate: 0 var(--py, 0);
+}
+p {
+  margin: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 3px solid #e9b75c;
+  outline-offset: 3px;
+}
+.ui {
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 5cqw;
+  transition: opacity 0.6s;
+}
+.off {
+  opacity: 0;
+  pointer-events: none;
+}
+.hit {
+  z-index: 8;
+  border-radius: 12px;
+}
+/* adegan pembuka */
+.ev {
+  visibility: hidden;
+  overflow: visible;
+}
+#eback {
+  z-index: 4;
+}
+#eflap {
+  z-index: 7;
+}
+#efront {
+  z-index: 6;
+}
+#paperbox {
+  z-index: 5;
+  transform-origin: 48.03% 52.17%;
+  opacity: 0;
+}
+#box {
+  z-index: 3;
+}
+#seal {
+  position: absolute;
+  z-index: 8;
+  left: 40.5%;
+  top: calc(60.2% - var(--naik, 0%));
+  width: 19%;
+  filter: drop-shadow(0 3px 3px #0005);
+  scale: 0;
+  transition:
+    scale 0.45s cubic-bezier(0.3, 1.7, 0.5, 1),
+    opacity 0.4s;
+}
+#seal.on {
+  scale: 1;
+}
+#seal.gone {
+  scale: 1.7;
+  opacity: 0;
+}
+.ev {
+  transition: translate 1.6s cubic-bezier(0.55, 0, 0.8, 0.4);
+}
+.ev.away {
+  translate: 0 62%;
+}
+.g {
+  opacity: 0;
+}
+.g.on {
+  opacity: 1;
+}
+#bow {
+  opacity: 0;
+  transform: translateY(-30px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+#bow.on {
+  opacity: 1;
+  transform: none;
+}
+.down {
+  position: absolute;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+  left: 42%;
+  top: 92%;
+  width: 16%;
+  height: 5%;
+  animation: bob 1.5s ease-in-out infinite;
+}
+.down.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.down svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@keyframes bob {
+  50% {
+    translate: 0 8px;
+  }
+}
+/* piringan */
+.disc {
+  transform-origin: 180px 390px;
+}
+.arm {
+  transform-origin: 338px 288px;
+  transition: transform 0.8s;
+}
+.playing .disc {
+  animation: spin 2.2s linear infinite;
+}
+.playing .arm {
+  transform: rotate(22deg);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#song {
+  transition: opacity 0.6s;
+}
+.time {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 72.5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.2cqw;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.6s;
+}
+/* muncul satu per satu */
+.rv {
+  opacity: 0;
+  transform: translateY(34px) scale(0.92);
+  transition:
+    opacity 0.7s,
+    transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+.face {
+  z-index: 2;
+}
+.face img {
+  display: block;
+  width: 100%;
+}
+.face.hop {
+  animation: hop 0.6s;
+}
+@keyframes hop {
+  35% {
+    translate: 0 -16px;
+    scale: 1.15;
+  }
+}
+.sway {
+  transform-origin: 50% 0;
+  animation: sway 4s ease-in-out infinite;
+}
+@keyframes sway {
+  50% {
+    rotate: 2.5deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.merry {
+  left: 0;
+  right: 0;
+  top: 9.6%;
+  margin: 0;
+  text-align: center;
+  font: 400 17cqw/0.72 var(--judul);
+}
+.surat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  rotate: -2.6deg;
+  transform-origin: 50% 54%;
+}
+.surat p {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1;
+  white-space: pre;
+  color: #000;
+}
+.surat .besar {
+  font-family: var(--judul);
+  color: #b90920;
+  font-size: 15.01cqw;
+}
+.surat .isi {
+  font-size: 5.6cqw;
+}
+.surat .salam {
+  font-size: 5.09cqw;
+}
+.surat .salam {
+  left: -6.49%;
+  top: 43.9%;
+}
+.surat .b1 {
+  left: -2.42%;
+  top: 43.99%;
+}
+.surat .b2 {
+  left: -0.38%;
+  top: 47.98%;
+}
+.surat .i1 {
+  left: 1.15%;
+  top: 54.04%;
+}
+.surat .i2 {
+  left: 0.89%;
+  top: 56.74%;
+}
+.surat .i3 {
+  left: 0.89%;
+  top: 59.32%;
+}
+.down img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#title2 {
+  transition: opacity 0.7s;
+}
+#el-3 {
+  z-index: 7;
+}
+#bow {
+  left: 63.04%;
+  top: 37.29%;
+  width: 33.23%;
+}
+#sealhint {
+  top: calc(76% - var(--naik, 0%));
+}
+#take {
+  left: 0;
+  top: 34%;
+  width: 78%;
+  height: 38%;
+}
+#breakseal {
+  left: 13%;
+  top: calc(41% - var(--naik, 0%));
+  width: 74%;
+  height: 34%;
+}
+#taphint {
+  top: 23%;
+}
+#el-5 {
+  color: inherit;
+}
+#disc {
+  left: 6%;
+  top: 28%;
+  width: 88%;
+  height: 36%;
+}
+#el-ornamen-atas {
+  left: 0%;
+  top: 0%;
+  width: 100%;
+}
+#el-foto-1 {
+  left: 8.9%;
+  top: 18.54%;
+  width: 53.44%;
+}
+#el-pita-foto {
+  left: 48.51%;
+  top: 21.26%;
+  width: 47.79%;
+}
+#el-foto-2 {
+  left: 33.34%;
+  top: 39.91%;
+  width: 64.25%;
+}
+#el-foto-3 {
+  left: 19.84%;
+  top: 58.69%;
+  width: 51.66%;
+}
+#el-jingle-bell {
+  left: 4%;
+  top: 77.84%;
+  width: 32.59%;
+}
+#el-pohon {
+  left: 1%;
+  top: 21.01%;
+  width: 98.27%;
+}
+#el-13 {
+  left: 51.43%;
+  top: 27.58%;
+  width: 17.47%;
+}
+#el-14 {
+  left: 17.45%;
+  top: 29.71%;
+  width: 36.48%;
+}
+#el-15 {
+  left: 37.85%;
+  top: 41.31%;
+  width: 20.62%;
+}
+#el-16 {
+  left: 64.21%;
+  top: 44.48%;
+  width: 26.59%;
+}
+#el-17 {
+  left: 8.34%;
+  top: 47.24%;
+  width: 20.39%;
+}
+#el-18 {
+  left: 46.92%;
+  top: 53.99%;
+  width: 19.5%;
+}
+#el-19 {
+  left: 20.54%;
+  top: 56.22%;
+  width: 25.57%;
+}
+#el-20 {
+  left: 58.79%;
+  top: 58.21%;
+  width: 28.36%;
+}
+#el-ornamen-bawah {
+  left: 0.25%;
+  top: 72.6%;
+  width: 99.62%;
+}
+#n-kepala-shane {
+  left: 27.5%;
+  width: 42%;
+  top: 90.2%;
+  height: 8.8%;
+}
+#n-kepala-jeremy-1 {
+  left: 38.1%;
+  width: 28.1%;
+  top: 69.8%;
+  height: 7.2%;
+}
+#n-kepala-juwi {
+  left: 39.5%;
+  width: 35.8%;
+  top: 84.5%;
+  height: 8.7%;
+}
+#n-kepala-abeyie {
+  left: 27.2%;
+  width: 31.1%;
+  top: 83.8%;
+  height: 8.1%;
+}
+#n-kepala-garren {
+  left: 25.3%;
+  width: 44.3%;
+  top: 90.7%;
+  height: 8.3%;
+}
+#n-kepala-jeremiah {
+  left: 9.1%;
+  width: 62.3%;
+  top: 90.3%;
+  height: 8.7%;
+}
+#n-kepala-jeremy-2 {
+  left: 41%;
+  width: 29%;
+  top: 82.6%;
+  height: 7.8%;
+}
+#n-kepala-mori {
+  left: 50%;
+  width: 22.3%;
+  top: 74.8%;
+  height: 7.6%;
+}
+.nama {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #800408;
+  color: #fff;
+  font: 4.3cqw/1 var(--judul);
+  white-space: nowrap;
+}
+.tulisan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+}
+.tulisan small {
+  display: block;
+}
+.judul {
+  top: 13%;
+  font-size: 11.84cqw;
+}
+.judul small {
+  font-size: 4.76cqw;
+  margin-top: 2cqw;
+}
+.nama-lagu {
+  top: 67%;
+  font-size: 6.02cqw;
+}
+.ydb {
+  top: 85.5%;
+  font-size: 8.76cqw;
+}
+.ydb small {
+  font-size: 4.07cqw;
+  margin-top: 1cqw;
+}
+#bar {
+  translate: 0 9px;
+}
+.time {
+  margin-top: 2.3cqw;
+}
+img[data-aset="kotak-surat"] {
+  position: absolute;
+  left: 0%;
+  top: 25%;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+img[data-aset="kertas-surat"] {
+  position: absolute;
+  left: 6.74%;
+  top: 37.32%;
+  width: 86.02%;
+  pointer-events: none;
+}
+img[data-aset="foto-1"] {
+  aspect-ratio: 209/250;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="foto-2"] {
+  aspect-ratio: 252/211;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="foto-3"] {
+  aspect-ratio: 202/249;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="jingle-bell"] {
+  aspect-ratio: 129/129;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-abeyie"] {
+  aspect-ratio: 103/111;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-garren"] {
+  aspect-ratio: 79/108;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-jeremiah"] {
+  aspect-ratio: 77/103;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-jeremy-1"] {
+  aspect-ratio: 139/139;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-jeremy-2"] {
+  aspect-ratio: 100/115;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-juwi"] {
+  aspect-ratio: 81/103;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-mori"] {
+  aspect-ratio: 112/119;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kepala-shane"] {
+  aspect-ratio: 69/102;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="kertas-surat"] {
+  aspect-ratio: 337/260;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="ornamen-atas"] {
+  aspect-ratio: 393/168;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="ornamen-bawah"] {
+  aspect-ratio: 266/48;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="pita-foto"] {
+  aspect-ratio: 159/212;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="pita-surat"] {
+  aspect-ratio: 117/120;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="pohon"] {
+  aspect-ratio: 192/216;
+  height: auto;
+  object-fit: contain;
+}
+img[data-aset="segel"] {
+  aspect-ratio: 1/1;
+  height: auto;
+  object-fit: contain;
+}
+#snow {
+  opacity: 0;
+  transition: opacity 1s;
+}
+#snow.on {
+  opacity: 1;
+}
+
+/* jarak turun semua yang ada di bawah "Merry Christmas!" (makin besar, makin turun) */
+#pohon {
+  --turun: 3cqw;
+}
+#pohon > :not(.merry) {
+  margin-top: var(--turun);
+}
